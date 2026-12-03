@@ -1,0 +1,22 @@
+# Environnement virtuel
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Modèles générés
+*.pkl
+
+# Prefect
+.prefect/
+
+# Variables d'environnement
+.env
+
+# IDE
+.vscode/
