@@ -1,9 +1,4 @@
-from model_pipeline import (
-    prepare_data,
-    train_model,
-    evaluate_model,
-    save_model
-)
+from model_pipeline import prepare_data, train_model, evaluate_model, save_model
 
 CHEMIN_CSV = "diabetic_data.csv"
 CHEMIN_MODELE = "modele_xgboost_surveillance.pkl"

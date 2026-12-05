@@ -1,0 +1,23 @@
+artifact_path: /home/feryel/ml_project/mlruns/1/models/m-1ec084fbb2b644eea9b7238e165f82bc/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.12.3
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.9.1
+    skops_trusted_types: null
+mlflow_version: 3.18.0
+model_id: m-1ec084fbb2b644eea9b7238e165f82bc
+model_size_bytes: 872309
+model_uuid: m-1ec084fbb2b644eea9b7238e165f82bc
+prompts: null
+run_id: dfebfa7966ee47ac89d0726d51503a0e
+utc_time_created: '2026-12-05 07:39:26.826143'

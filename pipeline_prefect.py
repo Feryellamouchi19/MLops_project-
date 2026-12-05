@@ -140,7 +140,9 @@ def evaluate_model_task(modele, X_test, y_test, seuil):
 @task(name="Lancer l'API FastAPI")
 def start_api(host="127.0.0.1", port=8000):
     logger = get_run_logger()
-    logger.info("API disponible sur http://%s:%s/docs (Ctrl+C pour arreter)", host, port)
+    logger.info(
+        "API disponible sur http://%s:%s/docs (Ctrl+C pour arreter)", host, port
+    )
     try:
         subprocess.run(
             [
@@ -157,6 +159,30 @@ def start_api(host="127.0.0.1", port=8000):
         )
     except KeyboardInterrupt:
         logger.info("API arretee")
+
+
+@task(name="Lancer MLflow UI")
+def start_mlflow_ui(host="127.0.0.1", port=5000):
+    logger = get_run_logger()
+    logger.info("MLflow UI sur http://127.0.0.1:%s (Ctrl+C pour arreter)", port)
+    try:
+        subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "mlflow",
+                "ui",
+                "--backend-store-uri",
+                "sqlite:///mlflow.db",
+                "--host",
+                host,
+                "--port",
+                str(port),
+            ],
+            check=True,
+        )
+    except KeyboardInterrupt:
+        logger.info("MLflow UI arretee")
 
 
 # ---------------------------------------------------------------- FLOWS
@@ -203,6 +229,11 @@ def api_flow():
     start_api()
 
 
+@flow(name="mlflow")
+def mlflow_flow():
+    start_mlflow_ui()
+
+
 FLOWS = {
     "all": all_flow,
     "train": train_flow,
@@ -211,6 +242,7 @@ FLOWS = {
     "code": code_flow,
     "install": install_flow,
     "api": api_flow,
+    "mlflow": mlflow_flow,
 }
 
 
