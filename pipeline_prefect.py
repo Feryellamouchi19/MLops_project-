@@ -204,7 +204,9 @@ def fetch_project(repo_url=REPO_URL, branch=REPO_BRANCH):
     logger.info(result.stdout or "(aucune sortie)")
     if result.returncode != 0:
         # Non bloquant : on continue avec la version locale du projet
-        logger.warning("Recuperation impossible, version locale utilisee : %s", result.stderr)
+        logger.warning(
+            "Recuperation impossible, version locale utilisee : %s", result.stderr
+        )
         return False
     return True
 
