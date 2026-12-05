@@ -26,6 +26,8 @@ PROJECT_FILES = [
     "pipeline_prefect.py",
     "app.py",
 ]
+REPO_URL = "https://github.com/Feryellamouchi19/MLops_project-.git"
+REPO_BRANCH = "main"
 CHEMIN_CSV = "diabetic_data.csv"
 CHEMIN_MODELE = "modele_xgboost_surveillance.pkl"
 
@@ -185,6 +187,28 @@ def start_mlflow_ui(host="127.0.0.1", port=5000):
         logger.info("MLflow UI arretee")
 
 
+@task(name="Recuperer le projet")
+def fetch_project(repo_url=REPO_URL, branch=REPO_BRANCH):
+    """Met a jour le projet depuis git (clone s'il n'existe pas encore)."""
+    logger = get_run_logger()
+    env = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}  # jamais de saisie interactive
+
+    if Path(".git").exists():
+        cmd = ["git", "pull", "--ff-only", "origin", branch]
+    else:
+        cmd = ["git", "clone", "--branch", branch, repo_url, "projet_git"]
+        logger.info("Pas de depot local : clonage dans ./projet_git")
+
+    logger.info("Commande : %s", " ".join(cmd))
+    result = subprocess.run(cmd, capture_output=True, text=True, env=env)
+    logger.info(result.stdout or "(aucune sortie)")
+    if result.returncode != 0:
+        # Non bloquant : on continue avec la version locale du projet
+        logger.warning("Recuperation impossible, version locale utilisee : %s", result.stderr)
+        return False
+    return True
+
+
 # ---------------------------------------------------------------- FLOWS
 @flow(name="install")
 def install_flow():
@@ -214,8 +238,14 @@ def evaluate_flow():
     return evaluate_model_task(modele, X_test, y_test, seuil)
 
 
+@flow(name="fetch")
+def fetch_flow():
+    fetch_project()
+
+
 @flow(name="all")
 def all_flow():
+    fetch_project()  # 1ere etape : recuperer le projet
     code_flow()  # etapes code avant la preparation des donnees
     X_train, X_test, y_train, y_test = prepare_data_task()
     modele, _, _ = train_model_task(X_train, y_train)
@@ -242,6 +272,7 @@ FLOWS = {
     "code": code_flow,
     "install": install_flow,
     "api": api_flow,
+    "fetch": fetch_flow,
     "mlflow": mlflow_flow,
 }
 

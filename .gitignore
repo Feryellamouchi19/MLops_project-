@@ -20,3 +20,20 @@ __pycache__/
 
 # IDE
 .vscode/
+
+# MLflow et fichiers generes
+mlflow.db
+mlruns/
+*.pkl
+.pytest_cache/
+
+# Scripts temporaires et sauvegardes
+patch_*.py
+*_avant_mlflow.py
+*_avant_git.py
+*_old.py
+pipline_perfect.py
+sauvegarde/
+projet_git/
+uvicorn.log
+nohup.out
